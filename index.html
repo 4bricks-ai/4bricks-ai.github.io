@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>4bricks</title>
+<meta name="claude:search" content="Homepage of 4bricks, a nonprofit that trains AI models from scratch. It explains what training from scratch means and says that no models are released yet, with links to Hugging Face. Black and white, with flat rounded rectangles in warm brick colors and a large clay bricks logo that assembles on load.">
+<meta name="description" content="4bricks is a nonprofit that trains AI models from scratch. No models are released yet.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600;700&family=Hanken+Grotesk:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#000;--soft:#555;--given:#d6d6d6}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#000;--ink:#fff;--soft:#aaa;--given:#3a3a3a}}
+:root[data-theme=light]{color-scheme:light;--bg:#fff;--ink:#000;--soft:#555;--given:#d6d6d6}
+:root[data-theme=dark]{color-scheme:dark;--bg:#000;--ink:#fff;--soft:#aaa;--given:#3a3a3a}
+
+/* the four brick colors */
+.c1{background:#b5452a}.c2{background:#dd6f3c}.c3{background:#efa36c}.c4{background:#8a3a26}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.name{font-family:Gabarito,"Hanken Grotesk",system-ui,sans-serif;font-weight:600;line-height:1.05;letter-spacing:-.015em;text-wrap:balance;margin:0}
+h1{font-size:clamp(42px,6.4vw,84px)}
+h2{font-size:clamp(32px,4.2vw,52px)}
+h3{font-size:24px;letter-spacing:0}
+p{margin:0;max-width:62ch;text-wrap:pretty}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:4px}
+.band{padding:clamp(56px,8vw,112px) max(5vw,20px)}
+.in{max-width:1240px;margin:auto}
+
+header .in{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{padding:14px max(5vw,20px)}
+.name{display:flex;align-items:center;gap:10px;font-size:25px;text-decoration:none;min-height:44px}
+.name img{width:38px}
+nav{display:flex;gap:clamp(16px,3vw,34px)}
+nav a{display:flex;align-items:center;min-height:44px;text-decoration:none}
+nav a:hover{text-decoration:underline}
+
+.hero{padding-top:clamp(20px,3vw,40px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(28px,5vw,80px)}
+.hero p{font-size:clamp(18px,1.6vw,21px);margin:24px 0 32px;color:var(--soft);max-width:44ch}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:10px 26px;border-radius:16px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
+.btn:hover{text-decoration:underline}
+.logo{position:relative;aspect-ratio:1809/1845}
+.logo img{position:absolute;animation:lay .7s cubic-bezier(.2,.9,.3,1) backwards}
+@keyframes lay{from{opacity:0;transform:translate(var(--x,0),var(--y,0)) rotate(var(--r))}}
+
+.kinds{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px);margin-top:clamp(32px,4vw,56px)}
+.wall{display:grid;gap:5px;margin-bottom:26px}
+.row{display:flex;gap:5px}
+.row i{flex:2 1 5px;height:clamp(34px,4.6vw,58px);border-radius:clamp(8px,1vw,14px)}
+.row .half{flex:1 1 0}
+.given i{background:var(--given)}
+.kinds p,.steps p{color:var(--soft);margin-top:10px}
+
+.steps{list-style:none;padding:0;margin:clamp(32px,4vw,56px) 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,40px)}
+.steps i{display:block;height:clamp(64px,7vw,88px);border-radius:20px;margin-bottom:22px}
+
+.models{background:var(--ink);color:var(--bg);position:relative;overflow:hidden}
+.models .in{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.models h2{font-size:clamp(42px,6.4vw,84px)}
+.models p{margin:24px 0 32px;font-size:19px;max-width:46ch}
+.models .btn{background:var(--bg);color:var(--ink)}
+.models .big{width:62vw;height:clamp(190px,24vw,330px);border-radius:clamp(32px,5vw,72px);margin-left:2vw}
+
+footer{padding:36px max(5vw,20px)}
+footer .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px}
+footer p{color:var(--soft)}
+footer>.in>a:last-child{display:flex;align-items:center;min-height:44px}
+
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr;row-gap:44px}}
+@media(max-width:640px){
+  .hero .in,.kinds,.models .in{grid-template-columns:minmax(0,1fr)}
+  .logo{width:min(100%,360px);margin:auto}
+  .steps{grid-template-columns:minmax(0,1fr);row-gap:28px}
+  .steps li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:start}
+  .steps i{height:44px;border-radius:12px;margin:4px 0 0}
+  nav .opt{display:none}
+  .models .big{width:120vw;margin-left:12vw}
+}
+@media(prefers-reduced-motion:reduce){.logo img{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <a class="name" href="#top"><img src="img/icon.png" alt="" width="96" height="96">4bricks</a>
+  <nav aria-label="Main">
+    <a class="opt" href="#scratch">From scratch</a>
+    <a href="#models">Models</a>
+    <a href="https://huggingface.co/4bricks">Hugging Face</a>
+  </nav>
+</div></header>
+
+<main id="top">
+<section class="band hero"><div class="in">
+  <div>
+    <h1>AI models, trained from scratch</h1>
+    <p>4bricks is a nonprofit that trains its own AI models, starting from zero. None are released yet. When one is, it will be on Hugging Face.</p>
+    <a class="btn" href="https://huggingface.co/4bricks">4bricks on Hugging Face</a>
+  </div>
+  <div class="logo" role="img" aria-label="The 4bricks logo: four handmade clay bricks laid in a square">
+    <img src="img/left.webp" alt="" style="left:.06%;top:7.75%;width:26.53%;--x:-30%;--r:-7deg">
+    <img src="img/top.webp" alt="" style="left:31.12%;top:.05%;width:61.64%;--y:-60%;--r:5deg;animation-delay:.15s">
+    <img src="img/right.webp" alt="" style="left:71.86%;top:34.53%;width:28.08%;--x:30%;--r:6deg;animation-delay:.3s">
+    <img src="img/bottom.webp" alt="" style="left:2.27%;top:71.71%;width:66.28%;--y:60%;--r:-5deg;animation-delay:.45s">
+  </div>
+</div></section>
+
+<section class="band" id="scratch"><div class="in">
+  <h2>What “from scratch” means</h2>
+  <div class="kinds">
+    <div>
+      <div class="wall" id="tuned" role="img" aria-label="A wall whose lower three rows are grey and only the top row is colored"></div>
+      <h3>Fine-tuning</h3>
+      <p>Many new models start from one that somebody else already trained, shown here in grey. Only the top row is new work.</p>
+    </div>
+    <div>
+      <div class="wall" id="scratched" role="img" aria-label="A wall made entirely of colored bricks"></div>
+      <h3>From scratch</h3>
+      <p>The model starts as random numbers and learns everything in training, with no borrowed weights. This is how 4bricks works.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+  <h2>What goes into a model</h2>
+  <ol class="steps">
+    <li><i class="c1"></i><div><h3>Data</h3><p>The examples a model learns from. They are collected, cleaned and stripped of duplicates.</p></div></li>
+    <li><i class="c2"></i><div><h3>Architecture</h3><p>The shape of the network: how many layers it has, how wide they are and how they connect.</p></div></li>
+    <li><i class="c3"></i><div><h3>Training</h3><p>The model makes a guess, measures how wrong it was and adjusts, over and over.</p></div></li>
+    <li><i class="c4"></i><div><h3>Testing</h3><p>The model is tried on examples it has never seen, to find out what it really learned.</p></div></li>
+  </ol>
+</div></section>
+
+<section class="band models" id="models"><div class="in">
+  <div>
+    <h2>No models released yet</h2>
+    <p>There is nothing to download today. Follow 4bricks on Hugging Face to see the first model when it comes out.</p>
+    <a class="btn" href="https://huggingface.co/4bricks">Follow on Hugging Face</a>
+  </div>
+  <i class="big c2"></i>
+</div></section>
+</main>
+
+<footer><div class="in">
+  <a class="name" href="#top"><img src="img/icon.png" alt="" width="96" height="96">4bricks</a>
+  <p>A nonprofit training AI models from scratch.</p>
+  <a href="https://huggingface.co/4bricks">huggingface.co/4bricks</a>
+</div></footer>
+
+<script>
+{
+  // Two brick walls, top row first. `given` is how many of the lower rows are someone else's work.
+  const wall = (id, given) => {
+    let n = 0;
+    const brick = half => `<i class="c${n++ * 3 % 4 + 1}${half ? ' half' : ''}"></i>`;
+    const rows = [0, 1, 2, 3].map(r => {
+      const row = r % 2 ? brick(true) + brick() + brick() + brick(true) : brick() + brick() + brick();
+      return `<div class="row${r >= 4 - given ? ' given' : ''}">${row}</div>`;
+    });
+    document.getElementById(id).innerHTML = rows.join('');
+  };
+  wall('tuned', 3);
+  wall('scratched', 0);
+}
+</script>
+</body>
+</html>
