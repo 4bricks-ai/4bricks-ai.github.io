@@ -2,171 +2,845 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>4bricks</title>
-<meta name="claude:search" content="Homepage of 4bricks, a nonprofit that trains AI models from scratch. It explains what training from scratch means and says that no models are released yet, with links to Hugging Face. Black and white, with flat rounded rectangles in warm brick colors and a large terracotta bricks logo that assembles on load.">
+<title>4bricks — AI models, trained from scratch</title>
+<meta name="claude:search" content="Homepage of 4bricks, a nonprofit that trains AI models from scratch. It explains what training from scratch means and says that no models are released yet, with links to Hugging Face. Minimalist black and white with warm brick terracotta accents and a large terracotta bricks logo that builds in a loop.">
 <meta name="description" content="4bricks is a nonprofit that trains AI models from scratch. No models are released yet.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#b5452a">
 <link rel="icon" type="image/png" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600;700&family=Hanken+Grotesk:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<script>
+try{
+  const t=localStorage.getItem('4bricks-theme');
+  if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;
+}catch{}
+document.documentElement.classList.add('js');
+</script>
 <style>
-:root{color-scheme:light;--bg:#fff;--ink:#000;--soft:#555;--given:#d6d6d6}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#000;--ink:#fff;--soft:#aaa;--given:#3a3a3a}}
-:root[data-theme=light]{color-scheme:light;--bg:#fff;--ink:#000;--soft:#555;--given:#d6d6d6}
-:root[data-theme=dark]{color-scheme:dark;--bg:#000;--ink:#fff;--soft:#aaa;--given:#3a3a3a}
+:root{
+  color-scheme:light;
+  --bg:#ffffff;
+  --bg-alt:#f7f4f0;
+  --card:#ffffff;
+  --ink:#121110;
+  --soft:#59544e;
+  --muted:#878077;
+  --line:rgba(18,17,16,.1);
+  --line-strong:rgba(18,17,16,.18);
+  --given:#dad5ce;
+  --c1:#b5452a;
+  --c2:#dd6f3c;
+  --c3:#efa36c;
+  --c4:#8a3a26;
+  --glow:rgba(221,111,60,.14);
+  --shadow:0 1px 2px rgba(18,17,16,.04),0 12px 32px -12px rgba(18,17,16,.08);
+  --shadow-lg:0 2px 6px rgba(18,17,16,.05),0 24px 56px -16px rgba(18,17,16,.14);
+  --header-bg:rgba(255,255,255,.82);
+  --grid-dot:rgba(18,17,16,.1);
+  --radius:24px;
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    color-scheme:dark;
+    --bg:#0b0a09;
+    --bg-alt:#13110f;
+    --card:#181613;
+    --ink:#f7f4ef;
+    --soft:#aba39a;
+    --muted:#787169;
+    --line:rgba(247,244,239,.1);
+    --line-strong:rgba(247,244,239,.2);
+    --given:#332f2b;
+    --glow:rgba(221,111,60,.18);
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px -12px rgba(0,0,0,.5);
+    --shadow-lg:0 2px 6px rgba(0,0,0,.4),0 24px 56px -16px rgba(0,0,0,.65);
+    --header-bg:rgba(11,10,9,.82);
+    --grid-dot:rgba(247,244,239,.12);
+  }
+}
+:root[data-theme=light]{
+  color-scheme:light;
+  --bg:#ffffff;
+  --bg-alt:#f7f4f0;
+  --card:#ffffff;
+  --ink:#121110;
+  --soft:#59544e;
+  --muted:#878077;
+  --line:rgba(18,17,16,.1);
+  --line-strong:rgba(18,17,16,.18);
+  --given:#dad5ce;
+  --glow:rgba(221,111,60,.14);
+  --shadow:0 1px 2px rgba(18,17,16,.04),0 12px 32px -12px rgba(18,17,16,.08);
+  --shadow-lg:0 2px 6px rgba(18,17,16,.05),0 24px 56px -16px rgba(18,17,16,.14);
+  --header-bg:rgba(255,255,255,.82);
+  --grid-dot:rgba(18,17,16,.1);
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#0b0a09;
+  --bg-alt:#13110f;
+  --card:#181613;
+  --ink:#f7f4ef;
+  --soft:#aba39a;
+  --muted:#787169;
+  --line:rgba(247,244,239,.1);
+  --line-strong:rgba(247,244,239,.2);
+  --given:#332f2b;
+  --glow:rgba(221,111,60,.18);
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px -12px rgba(0,0,0,.5);
+  --shadow-lg:0 2px 6px rgba(0,0,0,.4),0 24px 56px -16px rgba(0,0,0,.65);
+  --header-bg:rgba(11,10,9,.82);
+  --grid-dot:rgba(247,244,239,.12);
+}
 
 /* the four brick colors */
-.c1{background:#b5452a}.c2{background:#dd6f3c}.c3{background:#efa36c}.c4{background:#8a3a26}
+.c1{background:var(--c1)}.c2{background:var(--c2)}.c3{background:var(--c3)}.c4{background:var(--c4)}
 
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.name{font-family:Gabarito,"Hanken Grotesk",system-ui,sans-serif;font-weight:600;line-height:1.05;letter-spacing:-.015em;text-wrap:balance;margin:0}
-h1{font-size:clamp(42px,6.4vw,84px)}
-h2{font-size:clamp(32px,4.2vw,52px)}
-h3{font-size:24px;letter-spacing:0}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;
+  overflow-x:clip;
+  -webkit-font-smoothing:antialiased;
+  transition:background-color .25s ease,color .25s ease;
+}
+h1,h2,h3,.name{
+  font-family:Gabarito,"Hanken Grotesk",system-ui,sans-serif;
+  font-weight:600;
+  line-height:1.05;
+  letter-spacing:-.02em;
+  text-wrap:balance;
+  margin:0;
+}
+h1{font-size:clamp(44px,6.2vw,84px)}
+h2{font-size:clamp(32px,4.2vw,54px)}
+h3{font-size:24px;letter-spacing:-.01em}
 p{margin:0;max-width:62ch;text-wrap:pretty}
 img{display:block;max-width:100%;height:auto}
-a{color:inherit;text-underline-offset:.2em}
-:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:4px}
-.band{padding:clamp(56px,8vw,112px) max(5vw,20px)}
+a{color:inherit;text-underline-offset:.22em}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--c2);outline-offset:3px;border-radius:6px}
+
+.skip{
+  position:fixed;left:16px;top:-100px;z-index:200;
+  padding:10px 18px;border-radius:12px;
+  background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none;
+}
+.skip:focus{top:16px}
+
+.band{padding:clamp(64px,8.5vw,120px) max(5vw,20px);position:relative}
+.band-alt{background:var(--bg-alt);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .in{max-width:1240px;margin:auto}
 
+/* Header */
+header{
+  position:sticky;top:0;z-index:50;
+  padding:12px max(5vw,20px);
+  background:var(--header-bg);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;
+  transition:border-color .25s ease,background-color .25s ease;
+}
+header.scrolled{border-bottom-color:var(--line)}
 header .in{display:flex;align-items:center;justify-content:space-between;gap:16px}
-header{padding:14px max(5vw,20px)}
-.name{display:flex;align-items:center;gap:10px;font-size:25px;text-decoration:none;min-height:44px}
-.name img{width:38px}
-nav{display:flex;gap:clamp(16px,3vw,34px)}
-nav a{display:flex;align-items:center;min-height:44px;text-decoration:none}
-nav a:hover{text-decoration:underline}
+.name{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:24px;text-decoration:none;min-height:44px;
+}
+.name img{width:34px;height:34px;border-radius:8px;transition:transform .3s cubic-bezier(.2,.9,.3,1)}
+.name:hover img{transform:rotate(-6deg) scale(1.06)}
 
-.hero{padding-top:clamp(20px,3vw,40px)}
-.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(28px,5vw,80px)}
-.hero p{font-size:clamp(18px,1.6vw,21px);margin:24px 0 32px;color:var(--soft);max-width:44ch}
-.btn{display:inline-flex;align-items:center;min-height:52px;padding:10px 26px;border-radius:16px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
-.btn:hover{text-decoration:underline}
-.logo{position:relative;aspect-ratio:1121/1109}
-.logo img{position:absolute;animation:lay 4.5s cubic-bezier(.2,.9,.3,1) infinite backwards}
-@keyframes lay{0%{opacity:0;transform:translate(var(--x,0),var(--y,0)) rotate(var(--r))}16%,74%{opacity:1;transform:none;animation-timing-function:ease-in}84%,100%{opacity:0;transform:translate(var(--x,0),var(--y,0)) rotate(var(--r))}}
+.nav-wrap{display:flex;align-items:center;gap:clamp(12px,2.4vw,28px)}
+nav{display:flex;align-items:center;gap:clamp(14px,2.6vw,30px)}
+nav a{
+  display:inline-flex;align-items:center;gap:5px;
+  min-height:44px;text-decoration:none;font-weight:500;font-size:15.5px;
+  color:var(--soft);
+  transition:color .2s ease;
+  position:relative;
+}
+nav a:hover{color:var(--ink)}
+nav a::after{
+  content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;
+  background:var(--c2);border-radius:2px;
+  transform:scaleX(0);transform-origin:0 50%;
+  transition:transform .25s cubic-bezier(.2,.9,.3,1);
+}
+nav a:hover::after{transform:scaleX(1)}
 
-.kinds{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px);margin-top:clamp(32px,4vw,56px)}
-.wall{display:grid;gap:5px;margin-bottom:26px}
-.row{display:flex;gap:5px}
-.row i{flex:2 1 5px;height:clamp(34px,4.6vw,58px);border-radius:clamp(8px,1vw,14px)}
+.theme-btn{
+  width:40px;height:40px;border-radius:12px;
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid var(--line);
+  background:var(--card);
+  color:var(--soft);
+  transition:color .2s ease,border-color .2s ease,transform .2s ease,background-color .2s ease;
+}
+.theme-btn:hover{color:var(--ink);border-color:var(--line-strong);transform:translateY(-1px)}
+.theme-btn svg{width:18px;height:18px;display:block}
+.theme-btn .sun{display:none}
+:root[data-theme=dark] .theme-btn .sun{display:block}
+:root[data-theme=dark] .theme-btn .moon{display:none}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]) .theme-btn .sun{display:block}
+  :root:not([data-theme=light]) .theme-btn .moon{display:none}
+}
+
+/* Section headers */
+.sec-label{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--c1);margin-bottom:14px;
+}
+:root[data-theme=dark] .sec-label{color:var(--c3)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sec-label{color:var(--c3)}}
+.sec-label::before{content:"";width:18px;height:3px;border-radius:3px;background:currentColor}
+.sec-head{
+  display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;
+  gap:20px 32px;
+}
+.sec-sub{color:var(--soft);font-size:18px;margin-top:14px;max-width:56ch}
+
+/* Buttons */
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:52px;padding:12px 24px;border-radius:16px;
+  background:var(--ink);color:var(--bg);
+  font-weight:600;font-size:16px;text-decoration:none;
+  border:1px solid transparent;
+  transition:transform .2s cubic-bezier(.2,.9,.3,1),box-shadow .2s ease,background-color .2s ease,border-color .2s ease;
+}
+.btn svg{width:17px;height:17px;transition:transform .2s cubic-bezier(.2,.9,.3,1)}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn:hover svg.arrow-r{transform:translateX(3px)}
+.btn:hover svg.arrow-d{transform:translateY(3px)}
+.btn:active{transform:translateY(0)}
+
+.btn-ghost{
+  background:transparent;color:var(--ink);border-color:var(--line-strong);
+}
+.btn-ghost:hover{background:var(--bg-alt);border-color:var(--ink)}
+
+.btn-sm{
+  min-height:40px;padding:8px 16px;border-radius:12px;font-size:14px;gap:7px;
+}
+
+/* Hero */
+.hero{padding-top:clamp(32px,5vw,68px);padding-bottom:clamp(64px,8vw,112px)}
+.hero .in{
+  display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  align-items:center;
+  gap:clamp(36px,5.5vw,84px);
+}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(120deg,var(--c1),var(--c2) 55%,var(--c3));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero .lead{
+  font-size:clamp(18px,1.65vw,21px);
+  line-height:1.58;
+  margin:22px 0 32px;
+  color:var(--soft);
+  max-width:46ch;
+}
+.facts{
+  display:flex;flex-wrap:wrap;gap:10px 22px;
+  margin-top:34px;padding-top:24px;
+  border-top:1px solid var(--line);
+  font-size:14.5px;color:var(--soft);
+}
+.facts span{display:inline-flex;align-items:center;gap:8px}
+.facts i{width:10px;height:10px;border-radius:3px;display:inline-block}
+
+/* Hero logo stage */
+.logo-stage{
+  position:relative;
+  cursor:pointer;
+  perspective:900px;
+}
+.logo{
+  position:relative;
+  aspect-ratio:1121/1109;
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition:transform .25s ease-out;
+  will-change:transform;
+}
+.logo img{
+  position:absolute;
+  animation:lay 4.5s cubic-bezier(.2,.9,.3,1) infinite backwards;
+  filter:drop-shadow(0 10px 18px rgba(18,17,16,.08));
+}
+@keyframes lay{
+  0%{opacity:0;transform:translate(var(--x,0),var(--y,0)) rotate(var(--r))}
+  16%,74%{opacity:1;transform:none;animation-timing-function:ease-in}
+  84%,100%{opacity:0;transform:translate(var(--x,0),var(--y,0)) rotate(var(--r))}
+}
+
+/* Section 2: From scratch comparison */
+.kinds{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:clamp(20px,3vw,32px);
+  margin-top:clamp(28px,4vw,44px);
+}
+.kind-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:clamp(22px,3vw,34px);
+  box-shadow:var(--shadow);
+  display:flex;flex-direction:column;
+  transition:border-color .25s ease,transform .25s cubic-bezier(.2,.9,.3,1),box-shadow .25s ease;
+}
+.kind-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.kind-card.featured{
+  border-color:rgba(221,111,60,.4);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--c2) 5%,var(--card)),var(--card) 42%);
+}
+.kind-top{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-bottom:20px;
+}
+.tag{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 11px;border-radius:999px;
+  font-size:12.5px;font-weight:600;
+  background:var(--bg-alt);color:var(--soft);
+  border:1px solid var(--line);
+}
+.featured .tag{
+  background:rgba(221,111,60,.14);
+  color:var(--c1);
+  border-color:rgba(221,111,60,.28);
+}
+:root[data-theme=dark] .featured .tag{color:var(--c3)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .featured .tag{color:var(--c3)}}
+
+.wall{
+  display:grid;gap:6px;
+  margin-bottom:18px;
+  padding:14px;
+  border-radius:18px;
+  background:var(--bg-alt);
+  border:1px solid var(--line);
+  cursor:pointer;
+}
+.row{display:flex;gap:6px}
+.row i{
+  flex:2 1 5px;
+  height:clamp(32px,4.2vw,52px);
+  border-radius:clamp(8px,1vw,13px);
+  transition:transform .22s cubic-bezier(.2,.9,.3,1),filter .2s ease;
+}
+.row i:hover{transform:translateY(-3px) scale(1.02);filter:brightness(1.06)}
 .row .half{flex:1 1 0}
 .given i{background:var(--given)}
-.kinds p,.steps p{color:var(--soft);margin-top:10px}
 
-.steps{list-style:none;padding:0;margin:clamp(32px,4vw,56px) 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,40px)}
-.steps i{display:block;height:clamp(64px,7vw,88px);border-radius:20px;margin-bottom:22px}
-
-.models{background:var(--ink);color:var(--bg);position:relative;overflow:hidden}
-.models .in{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
-.models h2{font-size:clamp(42px,6.4vw,84px)}
-.models p{margin:24px 0 32px;font-size:19px;max-width:46ch}
-.models .btn{background:var(--bg);color:var(--ink)}
-.models .big{width:62vw;height:clamp(190px,24vw,330px);border-radius:clamp(32px,5vw,72px);margin-left:2vw}
-
-footer{padding:36px max(5vw,20px)}
-footer .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px}
-footer p{color:var(--soft)}
-footer>.in>a:last-child{display:flex;align-items:center;min-height:44px}
-
-@media(max-width:900px){.steps{grid-template-columns:1fr 1fr;row-gap:44px}}
-@media(max-width:640px){
-  .hero .in,.kinds,.models .in{grid-template-columns:minmax(0,1fr)}
-  .logo{width:min(100%,360px);margin:auto}
-  .steps{grid-template-columns:minmax(0,1fr);row-gap:28px}
-  .steps li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:start}
-  .steps i{height:44px;border-radius:12px;margin:4px 0 0}
-  nav .opt{display:none}
-  .models .big{width:120vw;margin-left:12vw}
+.wall.building .row i{
+  animation:brick-in .48s cubic-bezier(.2,.9,.3,1) backwards;
+  animation-delay:var(--d,0s);
 }
-@media(prefers-reduced-motion:reduce){.logo img{animation:none}html{scroll-behavior:auto}}
+@keyframes brick-in{
+  from{opacity:0;transform:translateY(-16px) scale(.92)}
+}
+
+.legend{
+  display:flex;flex-wrap:wrap;gap:8px 18px;
+  font-size:13px;color:var(--muted);
+  margin-bottom:20px;padding-bottom:18px;
+  border-bottom:1px solid var(--line);
+}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend b{width:12px;height:8px;border-radius:3px;display:inline-block}
+.legend .sw-given{background:var(--given)}
+.legend .sw-mix{
+  width:24px;
+  background:linear-gradient(90deg,var(--c1) 25%,var(--c2) 25% 50%,var(--c3) 50% 75%,var(--c4) 75%);
+}
+.kind-card p{color:var(--soft);margin-top:10px}
+
+/* Section 3: What goes into a model */
+.steps{
+  list-style:none;padding:0;
+  margin:clamp(32px,4.5vw,52px) 0 0;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:clamp(16px,2.2vw,24px);
+}
+.steps li{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:16px 16px 24px;
+  display:flex;flex-direction:column;
+  box-shadow:var(--shadow);
+  transition:transform .25s cubic-bezier(.2,.9,.3,1),border-color .25s ease,box-shadow .25s ease;
+}
+.steps li:hover{
+  transform:translateY(-4px);
+  border-color:var(--line-strong);
+  box-shadow:var(--shadow-lg);
+}
+.stage{
+  height:112px;border-radius:16px;
+  margin-bottom:20px;
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  padding:16px;
+}
+.stage svg{width:100%;height:100%;max-width:170px;display:block}
+.stage-num{
+  position:absolute;top:10px;left:12px;
+  font-family:Gabarito,sans-serif;font-weight:700;font-size:13px;
+  color:#fff;
+  background:rgba(18,17,16,.34);
+  padding:2px 8px;border-radius:999px;
+  letter-spacing:.04em;
+}
+.steps .body{padding:0 6px;display:flex;flex-direction:column;flex:1}
+.steps p{color:var(--soft);margin-top:10px;font-size:15.5px;line-height:1.55}
+.step-meta{
+  margin-top:auto;padding-top:18px;
+  font-size:13px;font-weight:600;color:var(--muted);
+  display:inline-flex;align-items:center;gap:7px;
+}
+.step-meta::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--c2)}
+
+/* Stage micro-animations */
+.steps li:hover .anim-bar{transform:scaleX(1.06)}
+.anim-bar{transform-origin:left center;transition:transform .35s cubic-bezier(.2,.9,.3,1)}
+.anim-curve{stroke-dasharray:190;stroke-dashoffset:0;transition:stroke-dashoffset .7s ease}
+.steps li:hover .anim-curve{animation:draw-curve 1.2s ease forwards}
+@keyframes draw-curve{from{stroke-dashoffset:190}to{stroke-dashoffset:0}}
+.anim-node{transition:transform .3s ease;transform-box:fill-box;transform-origin:center}
+.steps li:hover .anim-node{transform:scale(1.18)}
+
+/* Section 4: Models banner */
+.models-band{padding:clamp(32px,5vw,64px) max(5vw,20px) clamp(64px,8vw,112px)}
+.models{
+  background:var(--ink);
+  color:var(--bg);
+  border-radius:36px;
+  padding:clamp(40px,6vw,84px) clamp(28px,5.5vw,76px);
+  position:relative;
+  overflow:hidden;
+  box-shadow:var(--shadow-lg);
+}
+.models::before{
+  content:"";position:absolute;inset:-40% -10% auto auto;
+  width:520px;height:520px;border-radius:50%;
+  background:radial-gradient(circle,rgba(221,111,60,.26),transparent 65%);
+  pointer-events:none;
+}
+.models .in{
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  gap:clamp(32px,5vw,64px);
+  align-items:center;
+}
+.models h2{font-size:clamp(38px,5.4vw,72px)}
+.models p{margin:20px 0 32px;font-size:clamp(17px,1.5vw,19.5px);opacity:.78;max-width:44ch}
+.models .btn{background:var(--bg);color:var(--ink)}
+.models .btn:hover{box-shadow:0 12px 32px rgba(0,0,0,.28)}
+
+/* Sculptural brick monolith */
+.monolith{
+  display:grid;gap:12px;
+  transform:rotate(-2deg);
+}
+.m-row{display:flex;gap:12px}
+.m-brick{
+  height:clamp(54px,6.5vw,84px);
+  border-radius:clamp(14px,1.8vw,22px);
+  transition:transform .35s cubic-bezier(.2,.9,.3,1);
+}
+.monolith:hover .m-brick{transform:translateX(var(--shift,6px))}
+.m-w1{flex:1.1}.m-w2{flex:1.9}.m-w3{flex:1.5}.m-w4{flex:1.4}
+
+/* Reveal on scroll */
+.js [data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .65s cubic-bezier(.2,.9,.3,1),transform .65s cubic-bezier(.2,.9,.3,1)}
+.js [data-reveal].is-in{opacity:1;transform:none}
+
+/* Footer */
+footer{
+  padding:40px max(5vw,20px) 44px;
+  border-top:1px solid var(--line);
+}
+footer .in{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:20px 36px;
+}
+.foot-brand{display:flex;flex-direction:column;gap:6px}
+.foot-brand p{color:var(--soft);font-size:15px}
+.foot-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;font-size:15px;color:var(--soft)}
+.foot-links a{text-decoration:none;min-height:40px;display:inline-flex;align-items:center;transition:color .2s ease}
+.foot-links a:hover{color:var(--ink);text-decoration:underline}
+
+.brick-bar{display:grid;grid-template-columns:repeat(4,1fr);height:5px}
+
+@media(max-width:980px){
+  .steps{grid-template-columns:1fr 1fr}
+  .hero .in{grid-template-columns:minmax(0,1fr);gap:40px}
+  .logo-stage{max-width:440px;width:100%;margin:auto}
+}
+@media(max-width:720px){
+  .kinds,.models .in{grid-template-columns:minmax(0,1fr)}
+  nav .opt{display:none}
+  .models{border-radius:26px}
+  .monolith{transform:none}
+}
+@media(max-width:540px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .stage{height:96px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .logo img,.wall.building .row i,.steps li:hover .anim-curve{animation:none}
+  .logo{transform:none}
+  .logo-stage{cursor:default}
+  .js [data-reveal]{opacity:1;transform:none;transition:none}
+}
 </style>
 </head>
 <body>
-<header><div class="in">
+<a class="skip" href="#main">Skip to content</a>
+
+<header id="hdr"><div class="in">
   <a class="name" href="#top"><img src="img/icon.png" alt="" width="96" height="96">4bricks</a>
-  <nav aria-label="Main">
-    <a class="opt" href="#scratch">From scratch</a>
-    <a href="#models">Models</a>
-    <a href="https://huggingface.co/4bricks">Hugging Face</a>
-  </nav>
+  <div class="nav-wrap">
+    <nav aria-label="Main">
+      <a class="opt" href="#scratch">From scratch</a>
+      <a class="opt" href="#how">How it works</a>
+      <a href="#models">Models</a>
+      <a href="https://huggingface.co/4bricks">Hugging Face
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11L11 5M11 5H6M11 5V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle color theme" title="Toggle color theme">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.9"/><path d="M12 2.5v2M12 19.5v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2.5 12h2M19.5 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    </button>
+  </div>
 </div></header>
 
-<main id="top">
-<section class="band hero"><div class="in">
+<main id="main">
+<section class="band hero" id="top"><div class="in">
   <div>
-    <h1>AI models, trained from scratch</h1>
-    <p>4bricks is a nonprofit that trains its own AI models, starting from zero. None are released yet. When one is, it will be on Hugging Face.</p>
-    <a class="btn" href="https://huggingface.co/4bricks">4bricks on Hugging Face</a>
+    <h1>AI models, trained from <em>scratch</em></h1>
+    <p class="lead">4bricks is a nonprofit that trains its own AI models, starting from zero. None are released yet. When one is, it will be on Hugging Face.</p>
+    <div class="actions">
+      <a class="btn" href="https://huggingface.co/4bricks">
+        4bricks on Hugging Face
+        <svg class="arrow-r" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10h11M11 5.5 15.5 10 11 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="btn btn-ghost" href="#scratch">
+        How it works
+        <svg class="arrow-d" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4.5v11M5.5 11 10 15.5 14.5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+    <div class="facts" aria-label="Highlights">
+      <span><i class="c1"></i>Starting from random weights</span>
+      <span><i class="c2"></i>Nonprofit organization</span>
+      <span><i class="c3"></i>Published on Hugging Face</span>
+    </div>
   </div>
-  <div class="logo" role="img" aria-label="The 4bricks logo: four terracotta bricks laid in a square">
-    <img src="img/left.webp" alt="" style="left:0.00%;top:0.09%;width:27.39%;--x:-30%;--r:-7deg">
-    <img src="img/top.webp" alt="" style="left:28.64%;top:0.00%;width:71.36%;--y:-60%;--r:5deg;animation-delay:.15s">
-    <img src="img/right.webp" alt="" style="left:70.29%;top:30.21%;width:29.71%;--x:30%;--r:6deg;animation-delay:.3s">
-    <img src="img/bottom.webp" alt="" style="left:0.00%;top:70.87%;width:68.96%;--y:60%;--r:-5deg;animation-delay:.45s">
+
+  <div class="logo-stage" id="logoStage" title="Click to rebuild logo">
+    <div class="logo" id="logo" role="img" aria-label="The 4bricks logo: four terracotta bricks laid in a square">
+      <img src="img/left.webp" alt="" style="left:0.00%;top:0.09%;width:27.39%;--x:-30%;--r:-7deg">
+      <img src="img/top.webp" alt="" style="left:28.64%;top:0.00%;width:71.36%;--y:-60%;--r:5deg;animation-delay:.15s">
+      <img src="img/right.webp" alt="" style="left:70.29%;top:30.21%;width:29.71%;--x:30%;--r:6deg;animation-delay:.3s">
+      <img src="img/bottom.webp" alt="" style="left:0.00%;top:70.87%;width:68.96%;--y:60%;--r:-5deg;animation-delay:.45s">
+    </div>
   </div>
 </div></section>
 
-<section class="band" id="scratch"><div class="in">
-  <h2>What “from scratch” means</h2>
+<section class="band band-alt" id="scratch"><div class="in">
+  <div class="sec-head" data-reveal>
+    <div>
+      <div class="sec-label">The difference</div>
+      <h2>What “from scratch” means</h2>
+      <p class="sec-sub">Most AI models build on someone else’s foundation. Training from scratch means laying every single brick yourself.</p>
+    </div>
+    <button class="btn btn-ghost btn-sm" id="replayWalls" type="button">
+      <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 10a6.5 6.5 0 1 1 1.9 4.6M3.5 14.5v-4.5H8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Replay walls
+    </button>
+  </div>
+
   <div class="kinds">
-    <div>
-      <div class="wall" id="tuned" role="img" aria-label="A wall whose lower three rows are grey and only the top row is colored"></div>
-      <h3>Fine-tuning</h3>
+    <article class="kind-card" data-reveal>
+      <div class="kind-top">
+        <h3>Fine-tuning</h3>
+        <span class="tag">Inherited base</span>
+      </div>
+      <div class="wall" id="tuned" role="img" title="Click to replay" aria-label="A wall whose lower three rows are grey and only the top row is colored"></div>
+      <div class="legend" aria-hidden="true">
+        <span><b class="sw-given"></b>Someone else’s weights</span>
+        <span><b class="sw-mix"></b>New fine-tuned layer</span>
+      </div>
       <p>Many new models start from one that somebody else already trained, shown here in grey. Only the top row is new work.</p>
-    </div>
-    <div>
-      <div class="wall" id="scratched" role="img" aria-label="A wall made entirely of colored bricks"></div>
-      <h3>From scratch</h3>
+    </article>
+
+    <article class="kind-card featured" data-reveal>
+      <div class="kind-top">
+        <h3>From scratch</h3>
+        <span class="tag">4bricks approach</span>
+      </div>
+      <div class="wall" id="scratched" role="img" title="Click to replay" aria-label="A wall made entirely of colored bricks"></div>
+      <div class="legend" aria-hidden="true">
+        <span><b class="sw-mix"></b>Every weight trained from zero</span>
+      </div>
       <p>The model starts as random numbers and learns everything in training, with no borrowed weights. This is how 4bricks works.</p>
-    </div>
+    </article>
   </div>
 </div></section>
 
-<section class="band" style="padding-top:0"><div class="in">
-  <h2>What goes into a model</h2>
+<section class="band" id="how"><div class="in">
+  <div data-reveal>
+    <div class="sec-label">The process</div>
+    <h2>What goes into a model</h2>
+    <p class="sec-sub">Four core stages turn raw text and random numbers into a working AI model.</p>
+  </div>
+
   <ol class="steps">
-    <li><i class="c1"></i><div><h3>Data</h3><p>The examples a model learns from. They are collected, cleaned and stripped of duplicates.</p></div></li>
-    <li><i class="c2"></i><div><h3>Architecture</h3><p>The shape of the network: how many layers it has, how wide they are and how they connect.</p></div></li>
-    <li><i class="c3"></i><div><h3>Training</h3><p>The model makes a guess, measures how wrong it was and adjusts, over and over.</p></div></li>
-    <li><i class="c4"></i><div><h3>Testing</h3><p>The model is tried on examples it has never seen, to find out what it really learned.</p></div></li>
+    <li data-reveal>
+      <div class="stage c1" aria-hidden="true">
+        <span class="stage-num">01</span>
+        <svg viewBox="0 0 160 80" fill="none">
+          <rect class="anim-bar" x="14" y="16" width="84" height="11" rx="5.5" fill="#fff" fill-opacity=".9"/>
+          <rect class="anim-bar" x="104" y="16" width="42" height="11" rx="5.5" fill="#fff" fill-opacity=".35"/>
+          <rect class="anim-bar" x="14" y="34" width="54" height="11" rx="5.5" fill="#fff" fill-opacity=".45"/>
+          <rect class="anim-bar" x="74" y="34" width="72" height="11" rx="5.5" fill="#fff" fill-opacity=".9"/>
+          <rect class="anim-bar" x="14" y="52" width="110" height="11" rx="5.5" fill="#fff" fill-opacity=".9"/>
+          <rect class="anim-bar" x="130" y="52" width="16" height="11" rx="5.5" fill="#fff" fill-opacity=".35"/>
+        </svg>
+      </div>
+      <div class="body">
+        <h3>Data</h3>
+        <p>The examples a model learns from. They are collected, cleaned and stripped of duplicates.</p>
+        <span class="step-meta">Collected &amp; deduplicated</span>
+      </div>
+    </li>
+
+    <li data-reveal>
+      <div class="stage c2" aria-hidden="true">
+        <span class="stage-num">02</span>
+        <svg viewBox="0 0 160 80" fill="none">
+          <g stroke="#fff" stroke-opacity=".4" stroke-width="1.6">
+            <line x1="36" y1="22" x2="80" y2="16"/><line x1="36" y1="22" x2="80" y2="40"/><line x1="36" y1="22" x2="80" y2="64"/>
+            <line x1="36" y1="58" x2="80" y2="16"/><line x1="36" y1="58" x2="80" y2="40"/><line x1="36" y1="58" x2="80" y2="64"/>
+            <line x1="80" y1="16" x2="124" y2="28"/><line x1="80" y1="40" x2="124" y2="28"/><line x1="80" y1="64" x2="124" y2="52"/>
+            <line x1="80" y1="40" x2="124" y2="52"/>
+          </g>
+          <g fill="#fff">
+            <circle class="anim-node" cx="36" cy="22" r="6"/><circle class="anim-node" cx="36" cy="58" r="6"/>
+            <circle class="anim-node" cx="80" cy="16" r="6"/><circle class="anim-node" cx="80" cy="40" r="6"/><circle class="anim-node" cx="80" cy="64" r="6"/>
+            <circle class="anim-node" cx="124" cy="28" r="6"/><circle class="anim-node" cx="124" cy="52" r="6"/>
+          </g>
+        </svg>
+      </div>
+      <div class="body">
+        <h3>Architecture</h3>
+        <p>The shape of the network: how many layers it has, how wide they are and how they connect.</p>
+        <span class="step-meta">Depth, width &amp; wiring</span>
+      </div>
+    </li>
+
+    <li data-reveal>
+      <div class="stage c3" aria-hidden="true">
+        <span class="stage-num">03</span>
+        <svg viewBox="0 0 160 80" fill="none">
+          <path d="M18 66H142" stroke="#121110" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/>
+          <path class="anim-curve" d="M20 18C42 19 46 44 74 52C100 59 118 60 140 61" stroke="#121110" stroke-opacity=".82" stroke-width="4" stroke-linecap="round"/>
+          <circle class="anim-node" cx="140" cy="61" r="5.5" fill="#121110" fill-opacity=".85"/>
+        </svg>
+      </div>
+      <div class="body">
+        <h3>Training</h3>
+        <p>The model makes a guess, measures how wrong it was and adjusts, over and over.</p>
+        <span class="step-meta">Iterative error reduction</span>
+      </div>
+    </li>
+
+    <li data-reveal>
+      <div class="stage c4" aria-hidden="true">
+        <span class="stage-num">04</span>
+        <svg viewBox="0 0 160 80" fill="none">
+          <rect x="22" y="18" width="24" height="44" rx="7" fill="#fff" fill-opacity=".35"/>
+          <rect x="54" y="28" width="24" height="34" rx="7" fill="#fff" fill-opacity=".55"/>
+          <rect x="86" y="14" width="24" height="48" rx="7" fill="#fff" fill-opacity=".85"/>
+          <rect x="118" y="22" width="24" height="40" rx="7" fill="#fff" fill-opacity=".65"/>
+          <path d="M92 37l5 5 11-12" stroke="#8a3a26" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="body">
+        <h3>Testing</h3>
+        <p>The model is tried on examples it has never seen, to find out what it really learned.</p>
+        <span class="step-meta">Unseen evaluation</span>
+      </div>
+    </li>
   </ol>
 </div></section>
 
-<section class="band models" id="models"><div class="in">
-  <div>
-    <h2>No models released yet</h2>
-    <p>There is nothing to download today. Follow 4bricks on Hugging Face to see the first model when it comes out.</p>
-    <a class="btn" href="https://huggingface.co/4bricks">Follow on Hugging Face</a>
+<section class="models-band" id="models"><div class="in">
+  <div class="models" data-reveal>
+    <div class="in">
+      <div>
+        <h2>No models released yet</h2>
+        <p>There is nothing to download today. Follow 4bricks on Hugging Face to see the first model when it comes out.</p>
+        <a class="btn" href="https://huggingface.co/4bricks">
+          Follow on Hugging Face
+          <svg class="arrow-r" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10h11M11 5.5 15.5 10 11 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <div class="monolith" aria-hidden="true">
+        <div class="m-row">
+          <div class="m-brick c3 m-w2" style="--shift:8px"></div>
+          <div class="m-brick c1 m-w1" style="--shift:-4px"></div>
+        </div>
+        <div class="m-row">
+          <div class="m-brick c4 m-w1" style="--shift:-6px"></div>
+          <div class="m-brick c2 m-w2" style="--shift:10px"></div>
+        </div>
+        <div class="m-row">
+          <div class="m-brick c1 m-w3" style="--shift:6px"></div>
+          <div class="m-brick c3 m-w4" style="--shift:-5px"></div>
+        </div>
+      </div>
+    </div>
   </div>
-  <i class="big c2"></i>
 </div></section>
 </main>
 
 <footer><div class="in">
-  <a class="name" href="#top"><img src="img/icon.png" alt="" width="96" height="96">4bricks</a>
-  <p>A nonprofit training AI models from scratch.</p>
-  <a href="https://huggingface.co/4bricks">huggingface.co/4bricks</a>
+  <div class="foot-brand">
+    <a class="name" href="#top"><img src="img/icon.png" alt="" width="96" height="96">4bricks</a>
+    <p>A nonprofit training AI models from scratch.</p>
+  </div>
+  <div class="foot-links">
+    <a href="#scratch">From scratch</a>
+    <a href="#how">How it works</a>
+    <a href="#models">Models</a>
+    <a href="https://huggingface.co/4bricks">huggingface.co/4bricks</a>
+    <a href="#top">↑ Top</a>
+  </div>
 </div></footer>
+<div class="brick-bar" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></div>
 
 <script>
 {
+  const root = document.documentElement;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Theme toggle
+  const themeBtn = document.getElementById('themeBtn');
+  const getTheme = () => root.dataset.theme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  themeBtn.addEventListener('click', () => {
+    const next = getTheme() === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('4bricks-theme', next); } catch {}
+  });
+
+  // Header border on scroll
+  const hdr = document.getElementById('hdr');
+  const onScroll = () => {
+    hdr.classList.toggle('scrolled', window.scrollY > 12);
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Interactive logo: gentle 3D tilt + click to rebuild
+  const logoStage = document.getElementById('logoStage');
+  const logo = document.getElementById('logo');
+  if (!reduced) {
+    logoStage.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      const r = logoStage.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      logo.style.setProperty('--ry', `${(x * 10).toFixed(2)}deg`);
+      logo.style.setProperty('--rx', `${(-y * 10).toFixed(2)}deg`);
+    });
+    logoStage.addEventListener('pointerleave', () => {
+      logo.style.setProperty('--rx', '0deg');
+      logo.style.setProperty('--ry', '0deg');
+    });
+  }
+  logoStage.addEventListener('click', () => {
+    if (reduced) return;
+    const imgs = logo.querySelectorAll('img');
+    imgs.forEach(img => { img.style.animationName = 'none'; });
+    void logo.offsetWidth;
+    imgs.forEach(img => { img.style.animationName = ''; });
+  });
+
   // Two brick walls, top row first. `given` is how many of the lower rows are someone else's work.
-  const wall = (id, given) => {
+  // Bricks build from bottom row up when animated.
+  const buildWall = (id, given, animate = false) => {
     let n = 0;
-    const brick = half => `<i class="c${n++ * 3 % 4 + 1}${half ? ' half' : ''}"></i>`;
     const rows = [0, 1, 2, 3].map(r => {
+      const fromBottom = 3 - r;
+      let idx = 0;
+      const brick = half => {
+        const delay = (fromBottom * 0.14 + idx++ * 0.045).toFixed(3);
+        return `<i class="c${n++ * 3 % 4 + 1}${half ? ' half' : ''}" style="--d:${delay}s"></i>`;
+      };
       const row = r % 2 ? brick(true) + brick() + brick() + brick(true) : brick() + brick() + brick();
       return `<div class="row${r >= 4 - given ? ' given' : ''}">${row}</div>`;
     });
-    document.getElementById(id).innerHTML = rows.join('');
+    const el = document.getElementById(id);
+    el.classList.remove('building');
+    el.innerHTML = rows.join('');
+    if (animate && !reduced) {
+      void el.offsetWidth;
+      el.classList.add('building');
+    }
   };
-  wall('tuned', 3);
-  wall('scratched', 0);
+
+  buildWall('tuned', 3, false);
+  buildWall('scratched', 0, false);
+
+  const replayAll = () => {
+    buildWall('tuned', 3, true);
+    buildWall('scratched', 0, true);
+  };
+  document.getElementById('replayWalls').addEventListener('click', replayAll);
+  document.getElementById('tuned').addEventListener('click', () => buildWall('tuned', 3, true));
+  document.getElementById('scratched').addEventListener('click', () => buildWall('scratched', 0, true));
+
+  // Scroll-reveal animations + first-time wall build on scroll
+  const reveals = document.querySelectorAll('[data-reveal]');
+  if (!reduced && 'IntersectionObserver' in window) {
+    let wallsPlayed = false;
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        if (!wallsPlayed && entry.target.closest('#scratch')) {
+          wallsPlayed = true;
+          replayAll();
+        }
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(el => io.observe(el));
+  } else {
+    reveals.forEach(el => el.classList.add('is-in'));
+  }
 }
 </script>
 </body>
