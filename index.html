@@ -47,8 +47,8 @@ nav a:hover{text-decoration:underline}
 .btn{display:inline-flex;align-items:center;min-height:52px;padding:10px 26px;border-radius:16px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
 .btn:hover{text-decoration:underline}
 .logo{position:relative;aspect-ratio:1121/1109}
-.logo img{position:absolute;animation:lay .7s cubic-bezier(.2,.9,.3,1) backwards}
-@keyframes lay{from{opacity:0;transform:translate(var(--x,0),var(--y,0)) rotate(var(--r))}}
+.logo img{position:absolute;animation:lay 4.5s cubic-bezier(.2,.9,.3,1) infinite backwards}
+@keyframes lay{0%{opacity:0;transform:translate(var(--x,0),var(--y,0)) rotate(var(--r))}16%,74%{opacity:1;transform:none;animation-timing-function:ease-in}84%,100%{opacity:0;transform:translate(var(--x,0),var(--y,0)) rotate(var(--r))}}
 
 .kinds{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px);margin-top:clamp(32px,4vw,56px)}
 .wall{display:grid;gap:5px;margin-bottom:26px}
