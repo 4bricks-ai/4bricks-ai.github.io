@@ -1,0 +1,223 @@
+/* Colors and fonts match index.html. The script in chat.html sets data-mode to light or dark. */
+:root{
+  color-scheme:light;
+  --bg:#fff;--side:#f7f4f0;--box:#fff;--ink:#121110;--soft:#59544e;--muted:#746d65;
+  --line:rgba(18,17,16,.12);--hover:rgba(18,17,16,.055);--on:rgba(18,17,16,.09);--mine:#f3eee8;--code:#f7f4f0;
+  --c1:#b5452a;--c2:#dd6f3c;--c3:#efa36c;--c4:#8a3a26;--accent:#b5452a;--del:#b3261e;
+  --shadow:0 1px 2px rgba(18,17,16,.04),0 12px 32px -12px rgba(18,17,16,.16);
+  --kw:#a03a1f;--str:#4b6b2f;--num:#8a5a00;--fn:#22578c;--com:#7a736a;
+}
+:root[data-mode=dark]{
+  color-scheme:dark;
+  --bg:#0b0a09;--side:#13110f;--box:#1c1a17;--ink:#f7f4ef;--soft:#b5ada4;--muted:#958d84;
+  --line:rgba(247,244,239,.13);--hover:rgba(247,244,239,.07);--on:rgba(247,244,239,.12);--mine:#26221e;--code:#13110f;
+  --accent:#efa36c;--del:#ff9d8f;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px -12px rgba(0,0,0,.6);
+  --kw:#f08d62;--str:#a9c98a;--num:#e8bd6a;--fn:#8fbfec;--com:#8f877e;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;display:flex;background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,p,ul{margin:0;padding:0}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+[hidden]{display:none!important}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--c2);outline-offset:2px}
+#log:focus,.menu:focus,textarea:focus-visible,.find input:focus-visible{outline:0}
+.icon{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
+.icon:hover{background:var(--hover)}
+.icon[aria-pressed=true]{background:var(--on);color:var(--accent)}
+.gap{flex:1}
+
+/* Sidebar */
+#side{width:268px;flex:none;display:flex;flex-direction:column;background:var(--side);border-right:1px solid var(--line);padding:8px}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.brand{display:flex;align-items:center;gap:9px;padding-left:8px;min-height:44px;text-decoration:none;font:600 21px/1 Gabarito,"Hanken Grotesk",sans-serif;letter-spacing:-.02em}
+.brand img{width:28px;height:28px}
+.row{display:flex;align-items:center;gap:12px;width:100%;min-height:40px;padding:0 10px;border-radius:12px;text-align:left;text-decoration:none;white-space:nowrap;overflow:hidden;flex:none}
+.row:hover,.row:focus-visible{background:var(--hover)}
+#list{flex:1;overflow-y:auto;margin:14px -8px 0;padding:0 8px}
+#list h2{font-size:13.5px;font-weight:600;color:var(--muted);padding:14px 10px 4px}
+#list ul{list-style:none}
+#list li{position:relative;display:flex;align-items:center;border-radius:12px}
+#list li:hover{background:var(--hover)}
+#list li.on{background:var(--on)}
+#list .open{flex:1;min-height:38px;padding:0 4px 0 10px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-radius:12px}
+#list .opts{width:36px;height:38px;display:grid;place-items:center;color:var(--soft);opacity:0;border-radius:12px;flex:none}
+#list li:hover .opts,#list li.on .opts,#list .opts:focus-visible{opacity:1}
+#list input{flex:1;height:34px;margin:2px;padding:0 8px;border:1px solid var(--c2);border-radius:10px;background:var(--box);outline:0}
+.none{padding:10px;color:var(--muted);font-size:15px}
+.foot{padding-top:8px;border-top:1px solid var(--line)}
+.mini #side{width:57px}
+.mini #side .row span,.mini #list,.mini .brand{display:none}
+.mini .foot{margin-top:auto}
+#scrim{display:none}
+
+/* Main column */
+main{flex:1;display:flex;flex-direction:column;position:relative}
+.bar{display:flex;align-items:center;gap:4px;padding:8px 12px;min-height:56px}
+.pick{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:12px;font:600 19px/1 Gabarito,"Hanken Grotesk",sans-serif;letter-spacing:-.01em}
+.pick:hover{background:var(--hover)}
+.pick svg.i{width:16px;height:16px;color:var(--muted)}
+#menuBtn,#newTop{display:none}
+#log{flex:1;overflow-y:auto;overflow-wrap:anywhere}
+.col{width:min(768px,100% - 32px);margin-inline:auto}
+#msgs{padding-block:20px 40px;display:flex;flex-direction:column;gap:26px}
+.empty #log{display:none}
+
+/* Messages */
+.user{align-self:flex-end;max-width:min(82%,600px);display:flex;flex-direction:column;align-items:flex-end}
+.user.editing{width:100%;max-width:none}
+.user .text{background:var(--mine);padding:10px 18px;border-radius:20px;white-space:pre-wrap}
+.acts{display:flex;align-items:center;gap:2px;margin-top:4px;color:var(--soft)}
+.acts button{width:34px;height:34px;display:grid;place-items:center;border-radius:10px}
+.acts button:hover:not(:disabled){background:var(--hover);color:var(--ink)}
+.acts button:disabled{opacity:.35;cursor:default}
+.acts button[aria-pressed=true]{color:var(--accent)}
+.acts svg.i{width:18px;height:18px}
+.acts .n{font-size:14px;font-variant-numeric:tabular-nums}
+.user .acts,.bot:not(:last-child) .acts{opacity:0}
+.user:hover .acts,.user:focus-within .acts,.bot:hover .acts,.bot:focus-within .acts{opacity:1}
+@media(hover:none){.user .acts,.bot:not(:last-child) .acts,#list .opts{opacity:1}}
+.edit{width:100%;background:var(--mine);border-radius:22px;padding:12px}
+.edit textarea{width:100%;max-height:40vh}
+.edit div{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+.bot{display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 14px}
+.bot .acts{grid-column:2;margin-left:-8px}
+.stopped,.err{color:var(--muted);font-size:15px;margin-top:8px}
+.err{color:var(--del)}
+
+/* The logo beside each reply. It lays its four bricks, one after another, while the reply is being thought up. */
+.logo{width:30px;height:30px;overflow:visible}
+.logo image{transform-box:fill-box;transform-origin:center}
+.logo.building image{animation:2.4s cubic-bezier(.2,.9,.3,1) infinite both}
+.logo.building image:nth-child(1){animation-name:brick1}
+.logo.building image:nth-child(2){animation-name:brick2}
+.logo.building image:nth-child(3){animation-name:brick3}
+.logo.building image:nth-child(4){animation-name:brick4}
+@keyframes brick1{0%{opacity:0;transform:translate(-60%,0) rotate(-14deg)}17%,88%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes brick2{0%,8%{opacity:0;transform:translate(0,-90%) rotate(10deg)}25%,88%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes brick3{0%,16%{opacity:0;transform:translate(60%,0) rotate(12deg)}33%,88%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes brick4{0%,24%{opacity:0;transform:translate(0,90%) rotate(-10deg)}41%,88%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+
+/* Formatted replies */
+.md>:first-child{margin-top:0;padding-top:0}.md>:last-child{margin-bottom:0}
+.md p,.md ul,.md ol,.md blockquote,.md table{margin:0 0 14px}
+.md ul,.md ol{padding-left:24px}.md li{margin:5px 0}.md li::marker{color:var(--accent)}
+.md h1,.md h2,.md h3,.md h4{font:600 21px/1.25 Gabarito,"Hanken Grotesk",sans-serif;margin:24px 0 10px;text-align:left}
+.md h1{font-size:25px}.md h4{font-size:18px}
+.md a{color:var(--accent);text-underline-offset:.2em}
+.md blockquote{padding:2px 0 2px 16px;border-left:3px solid var(--line);color:var(--soft)}
+.md hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+.md img{max-width:100%}
+.md code{font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.md :not(pre)>code{background:var(--mine);padding:2px 6px;border-radius:6px}
+.code{margin:0 0 14px;border:1px solid var(--line);border-radius:16px;background:var(--code);overflow:hidden}
+.code>div{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 4px 16px;font-size:14px;color:var(--soft)}
+.code button{min-height:34px;padding:0 10px;border-radius:10px;display:flex;align-items:center;gap:6px}
+.code button:hover{background:var(--hover)}
+.code button svg.i{width:16px;height:16px}
+.code pre{margin:0;padding:6px 16px 16px;overflow-x:auto;overflow-wrap:normal}
+.scroll{overflow-x:auto;margin-bottom:14px}
+.scroll table{margin:0;border-collapse:collapse;min-width:100%}
+.md th,.md td{text-align:left;vertical-align:top;padding:9px 18px 9px 0;border-bottom:1px solid var(--line);overflow-wrap:normal}
+.md th{font-weight:600}
+.hljs-keyword,.hljs-literal,.hljs-selector-tag,.hljs-name{color:var(--kw)}
+.hljs-string,.hljs-attr,.hljs-addition{color:var(--str)}
+.hljs-number,.hljs-symbol,.hljs-attribute{color:var(--num)}
+.hljs-title,.hljs-built_in,.hljs-section,.hljs-type{color:var(--fn)}
+.hljs-comment,.hljs-quote,.hljs-deletion{color:var(--com)}
+
+/* Message box */
+#dock{position:relative}
+#bottom{position:absolute;left:50%;top:-52px;translate:-50% 0;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--box);border:1px solid var(--line);box-shadow:var(--shadow)}
+.hello{text-align:center;margin-bottom:28px}
+.hello img{width:60px;height:60px;margin-bottom:18px}
+h1{font:600 clamp(29px,3.6vw,38px)/1.1 Gabarito,"Hanken Grotesk",sans-serif;letter-spacing:-.02em;text-wrap:balance}
+.hello p{color:var(--soft);margin-top:10px}
+.box{border:1px solid var(--line);border-radius:28px;background:var(--box);box-shadow:var(--shadow);padding:8px;cursor:text}
+.box:focus-within{border-color:var(--c2)}
+textarea{display:block;resize:none;border:0;background:none;line-height:26px;font-size:17px}
+#draft{width:100%;padding:8px 12px 4px;height:38px;max-height:220px}
+textarea::placeholder{color:var(--muted);opacity:1}
+.line{display:flex;align-items:center;gap:4px}
+.box .icon{border-radius:14px}
+#send{background:var(--ink);color:var(--bg)}
+#send:disabled{background:var(--on);color:var(--muted);cursor:default}
+.files{display:flex;flex-wrap:wrap;gap:8px}
+.box .files{padding:4px 4px 6px}
+.user .files{justify-content:flex-end;margin-bottom:6px}
+.file{display:flex;align-items:center;gap:8px;max-width:240px;min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:12px;font-size:15px}
+.file span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file button{width:28px;height:28px;margin-right:-8px;display:grid;place-items:center;border-radius:8px}
+.file button:hover{background:var(--hover)}
+.file svg.i{width:16px;height:16px}
+.ideas{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px}
+.ideas button{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 14px;border:1px solid var(--line);border-radius:16px;color:var(--soft)}
+.ideas button:hover{background:var(--hover);color:var(--ink)}
+.ideas i{width:20px;height:10px;border-radius:3px}
+#hint{text-align:center;color:var(--muted);font-size:14px;padding:10px 0 12px}
+.empty #dock{margin-block:auto;padding-bottom:9vh}
+main:not(.empty) .hello,main:not(.empty) .ideas{display:none}
+
+/* Menus, dialogs, notices */
+.menu{position:fixed;z-index:20;width:220px;padding:6px;background:var(--box);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+#models{width:min(320px,100vw - 24px)}
+.model{display:flex;align-items:flex-start;gap:12px;width:100%;padding:10px;border-radius:12px}
+.model>span{flex:1}
+.model b{display:block;font-weight:600}
+.model small{display:block;color:var(--soft);font-size:14px;line-height:1.45}
+.model.off b{color:var(--muted)}
+.del,.danger{color:var(--del)}
+dialog{width:min(620px,100vw - 32px);max-height:min(640px,84vh);margin-top:9vh;padding:0;border:1px solid var(--line);border-radius:22px;background:var(--box);color:var(--ink);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.find{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 20px;border-bottom:1px solid var(--line)}
+.find h2{flex:1;font:600 21px/1.2 Gabarito,"Hanken Grotesk",sans-serif}
+.find input{flex:1;height:44px;border:0;outline:0;background:none;font-size:17px}
+#hits{overflow-y:auto;padding:8px}
+#hits .row{display:block;padding-block:8px;text-overflow:ellipsis}
+#hits small{display:block;color:var(--soft);font-size:14px;overflow:hidden;text-overflow:ellipsis}
+.set{overflow-y:auto;padding:4px 20px 20px}
+.opt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding:14px 0;border-bottom:1px solid var(--line)}
+.opt>span{flex:1 1 180px}
+.opt small{display:block;color:var(--soft);font-size:14px;line-height:1.45}
+.opt input[type=checkbox]{width:24px;height:24px;accent-color:var(--c1)}
+.seg{display:flex;padding:3px;border-radius:14px;background:var(--hover)}
+.seg button{min-height:38px;padding:0 14px;border-radius:11px}
+.seg button[aria-pressed=true]{background:var(--box);box-shadow:0 0 0 1px var(--line);font-weight:600}
+.btns{display:flex;gap:8px}
+.btn{min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:12px;font-weight:500}
+.btn:hover{background:var(--hover)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn.main:disabled{opacity:.4;cursor:default}
+.keys{padding-top:12px;font-size:15px;color:var(--soft)}
+.keys p{display:flex;justify-content:space-between;gap:16px;padding:5px 0}
+kbd{font:inherit;color:var(--ink)}
+#toast{position:fixed;left:50%;bottom:150px;translate:-50% 0;z-index:30;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 32px);min-height:48px;padding:6px 18px;border-radius:14px;background:var(--ink);color:var(--bg)}
+:root body:not(.mini) #toast{left:calc(50% + 134px)}
+body.mini #toast{left:calc(50% + 28px)}
+#toast button{min-height:36px;padding:0 6px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+@media(max-width:760px){
+  #side{position:fixed;z-index:10;inset:0 auto 0 0;width:min(300px,84vw);translate:-100% 0;visibility:hidden;transition:translate .2s,visibility .2s}
+  :root body #toast{left:50%;width:max-content}
+  .drawer #side{translate:0 0;visibility:visible}
+  .drawer #scrim{display:block;position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.45)}
+  #menuBtn,main:not(.empty) #newTop{display:grid}
+  .row,#list .open,.icon{min-height:44px}
+  .icon,#list .opts{width:44px}
+  .bar{padding-inline:6px}
+  .bot{grid-template-columns:minmax(0,1fr)}
+  .bot>.logo{margin-bottom:10px}
+  .bot .acts{grid-column:1}
+  .acts button{width:40px;height:40px}
+  .empty #dock{flex:1;display:flex;flex-direction:column;margin:0;padding:0}
+  .empty .hello{margin-block:auto}
+  .empty .ideas{order:1;margin:0 auto 14px}
+  .empty #form{order:2}.empty #hint{order:3}
+}
+@media(prefers-reduced-motion:reduce){#side{transition:none}.logo.building image{animation-name:pulse}}
+@keyframes pulse{50%{opacity:.5}}
