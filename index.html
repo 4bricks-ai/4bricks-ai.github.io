@@ -5,7 +5,7 @@
 <title>4bricks — AI models, trained from scratch</title>
 <meta name="claude:search" content="Homepage of 4bricks, a nonprofit that trains AI models from scratch. It explains what training from scratch means and says that no models are released yet, with links to Hugging Face. Minimalist black and white with warm brick terracotta accents and a large terracotta bricks logo that builds in a loop.">
 <meta name="description" content="4bricks is a nonprofit that trains AI models from scratch. No models are released yet.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#b5452a">
 <link rel="icon" type="image/png" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -490,20 +490,93 @@ footer .in{
 
 .brick-bar{display:grid;grid-template-columns:repeat(4,1fr);height:5px}
 
+.menu-btn{display:none}
+.menu-btn path{stroke:currentColor;stroke-width:2;stroke-linecap:round;transition:transform .2s ease;transform-origin:12px 12px}
+.menu-btn[aria-expanded=true] .m1{transform:translateY(4px) rotate(45deg)}
+.menu-btn[aria-expanded=true] .m2{transform:translateY(-4px) rotate(-45deg)}
+.sec-sub{text-wrap:balance}
+.kind-card .legend+p{margin-top:0}
+
+/* Large screens: use more of the width */
+@media(min-width:1600px){
+  .in{max-width:1440px}
+  .hero{padding-block:88px 128px}
+  .hero h1{font-size:100px}
+  .hero .lead{font-size:23px}
+  h2{font-size:62px}
+  .sec-sub{font-size:20px}
+  .row i{height:60px}
+  .stage{height:140px}
+  .steps p,.kind-card p{font-size:17px}
+}
+
+/* Tablets */
 @media(max-width:980px){
   .steps{grid-template-columns:1fr 1fr}
-  .hero .in{grid-template-columns:minmax(0,1fr);gap:40px}
-  .logo-stage{max-width:440px;width:100%;margin:auto}
+  .hero .in{gap:36px}
+  .hero h1{font-size:clamp(42px,6.6vw,64px)}
+  .facts{flex-direction:column}
 }
+
+/* Phones */
 @media(max-width:720px){
+  .band{padding-block:56px}
+  header{padding-block:8px;padding-top:max(8px,env(safe-area-inset-top))}
+  header.scrolled,header:has(nav.open){border-bottom-color:var(--line)}
+  .theme-btn{width:44px;height:44px}
+  .nav-wrap{gap:8px}
+  .menu-btn{display:inline-flex}
+  nav{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    flex-direction:column;align-items:stretch;gap:0;
+    padding:4px max(5vw,20px) 16px;
+    background:var(--bg);border-bottom:1px solid var(--line);box-shadow:var(--shadow-lg);
+  }
+  nav.open{display:flex}
+  nav a{min-height:52px;font-size:18px;color:var(--ink);border-bottom:1px solid var(--line)}
+  nav a:last-child{border-bottom:0}
+  nav a::after{display:none}
+
+  .hero{padding-block:28px 56px}
+  .hero .in{grid-template-columns:minmax(0,1fr);gap:32px;text-align:center}
+  .logo-stage{order:-1;width:min(54vw,230px);margin:0 auto}
+  .hero h1{font-size:clamp(40px,12.2vw,60px)}
+  .hero .lead{margin:18px auto 26px;font-size:18px;text-wrap:balance}
+  .hero .btn{width:100%}
+  .facts{align-items:center;margin-top:28px;padding-top:22px;font-size:15px}
+
   .kinds,.models .in{grid-template-columns:minmax(0,1fr)}
-  nav .opt{display:none}
-  .models{border-radius:26px}
-  .monolith{transform:none}
+  .wall{padding:10px;border-radius:16px}
+  .row i{height:34px}
+  .legend,.step-meta{font-size:14px}
+
+  /* Each step becomes one compact row: picture on the left, text on the right */
+  .steps{grid-template-columns:minmax(0,1fr);gap:12px}
+  .steps li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;padding:12px;border-radius:20px}
+  .stage{height:auto;min-height:92px;margin:0;padding:30px 12px 12px;border-radius:12px}
+  .stage-num{top:8px;left:8px}
+  .steps .body{padding:4px 4px 4px 0}
+  .steps h3{font-size:22px}
+  .steps p{margin-top:6px;font-size:16px}
+  .step-meta{padding-top:10px}
+
+  .models-band{padding:0 max(4vw,16px) 56px}
+  .models{border-radius:26px;padding:36px 24px}
+  .models .btn{width:100%}
+  .monolith{transform:none;gap:8px}
+  .m-row{gap:8px}
+  .m-brick{height:48px;border-radius:13px}
+
+  footer{padding-block:32px max(32px,env(safe-area-inset-bottom))}
+  footer .in{display:block}
+  .foot-links{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;margin-top:18px;font-size:16px}
+  .foot-links a{min-height:44px}
+  .foot-links a[href^="https"]{grid-column:1/-1}
 }
-@media(max-width:540px){
-  .steps{grid-template-columns:minmax(0,1fr)}
-  .stage{height:96px}
+/* Phones held sideways */
+@media(min-width:721px) and (max-height:480px){
+  .hero{padding-block:20px 40px}
+  .logo-stage{width:100%;max-width:270px;margin-left:auto;align-self:start}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -520,7 +593,7 @@ footer .in{
 <header id="hdr"><div class="in">
   <a class="name" href="#top"><img src="img/icon.png" alt="" width="96" height="96">4bricks</a>
   <div class="nav-wrap">
-    <nav aria-label="Main">
+    <nav aria-label="Main" id="nav">
       <a class="opt" href="#scratch">From scratch</a>
       <a class="opt" href="#how">How it works</a>
       <a class="opt" href="#models">Models</a>
@@ -529,6 +602,9 @@ footer .in{
         <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11L11 5M11 5H6M11 5V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
     </nav>
+    <button class="theme-btn menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="m1" d="M4 8h16"/><path class="m2" d="M4 16h16"/></svg>
+    </button>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle color theme" title="Toggle color theme">
       <svg class="moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <svg class="sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.9"/><path d="M12 2.5v2M12 19.5v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2.5 12h2M19.5 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
@@ -755,6 +831,19 @@ footer .in{
     const next = getTheme() === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;
     try { localStorage.setItem('4bricks-theme', next); } catch {}
+  });
+
+  // Phone menu
+  const menuBtn = document.getElementById('menuBtn'), nav = document.getElementById('nav');
+  const setMenu = open => {
+    nav.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+  };
+  menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('pointerdown', e => { if (!e.target.closest('header')) setMenu(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
   });
 
   // Header border on scroll

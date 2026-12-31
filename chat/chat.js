@@ -10,7 +10,7 @@
     const b = el('button', cls, icon(pic)); b.type = 'button'; b.title = label; b.setAttribute('aria-label', label); b.onclick = run; return b;
   };
   const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-  const small = () => matchMedia('(max-width:760px)').matches;
+  const small = () => matchMedia('(max-width:900px)').matches;
 
   /* ---------- Saved data: kept in this browser only ---------- */
   // A chat holds its messages as a tree, so an edited question or a second try keeps the older version.
@@ -62,6 +62,7 @@
   let theme = ''; try { theme = localStorage.getItem(THEME) || ''; } catch {}
   const showTheme = () => {
     root.dataset.mode = theme || root.dataset.theme || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
+    document.querySelector('meta[name=theme-color]').content = root.dataset.mode === 'dark' ? '#0b0a09' : '#ffffff';
     for (const b of $('themes').children) b.setAttribute('aria-pressed', String(b.dataset.themeIs === theme));
   };
   for (const b of $('themes').children) b.onclick = () => {
@@ -218,13 +219,13 @@
     if (!live.has(c.id)) acts.append(btn('', 'Edit message', 'pen', () => { editing = id; drawChat(true); }));
     box.append(acts); return box;
   };
-  // The logo as four bricks: [picture, x, y, width, height], in the pixels of the original logo.
-  const BRICKS = [['left', 0, 1, 307, 770], ['top', 321, 0, 800, 320], ['right', 788, 335, 333, 774], ['bottom', 0, 786, 773, 323]];
+  // A simple version of the logo: four flat bricks as [x, y, width, height]. Their colors are in chat.css.
+  const BRICKS = [[0, 0, 28, 67], [33, 0, 67, 28], [72, 33, 28, 67], [0, 72, 67, 28]];
   const brickLogo = building => {
-    const s = document.createElementNS(SVG, 'svg'); s.setAttribute('viewBox', '0 -6 1121 1121'); s.setAttribute('class', building ? 'logo building' : 'logo');
-    for (const [name, x, y, width, height] of BRICKS) {
-      const i = document.createElementNS(SVG, 'image');
-      for (const [k, v] of Object.entries({ href: `img/${name}-small.webp`, x, y, width, height, preserveAspectRatio: 'none' })) i.setAttribute(k, v);
+    const s = document.createElementNS(SVG, 'svg'); s.setAttribute('viewBox', '0 0 100 100'); s.setAttribute('class', building ? 'logo building' : 'logo');
+    for (const [x, y, width, height] of BRICKS) {
+      const i = document.createElementNS(SVG, 'rect');
+      for (const [k, v] of Object.entries({ x, y, width, height, rx: 7 })) i.setAttribute(k, v);
       s.append(i);
     }
     s.setAttribute('role', 'img'); s.setAttribute('aria-label', building ? '4bricks is thinking' : '4bricks'); return s;
